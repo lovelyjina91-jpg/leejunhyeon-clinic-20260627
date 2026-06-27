@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이준현 · 4단원 오답 클리닉 (My Delicious Summer Trip 변형문제)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#28344b;
+    --ink-soft:#dde3ef;
+    --teal:#1f9e8f;
+    --teal-soft:#d6efea;
+    --amber:#e0a02b;
+    --amber-soft:#f8ecd0;
+    --bg:#f3f5f8;
+    --card:#ffffff;
+    --text:#2b2f36;
+    --muted:#6b7280;
+    --kakao:#fee500;
+    --kakao-text:#3c1e1e;
+    --good:#0d9b63;
+    --bad:#e05656;
+    --line:#e6e9ef;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;line-height:1.6}
+  .screen{display:none;padding:24px 20px 80px;max-width:760px;margin:0 auto}
+  .screen.active{display:block}
+  h1{font-size:1.7rem;margin:0 0 6px;color:var(--ink);font-weight:900;letter-spacing:-0.5px}
+  h2{font-size:1.25rem;margin:0 0 12px;color:var(--ink);font-weight:800}
+  h3{font-size:1.05rem;margin:18px 0 8px;color:var(--teal);font-weight:800}
+  p{margin:0 0 10px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-right:6px;margin-bottom:6px}
+  .pill.teal{background:var(--teal-soft);color:#0c6357}
+  .pill.amber{background:var(--amber-soft);color:#8a6310}
+  .pill.ink{background:var(--ink-soft);color:var(--ink)}
+  .pill.unit{background:#e3effb;color:#1f5f9e}
+
+  .header{
+    background:linear-gradient(135deg,var(--ink) 0%,#3a4a68 55%,var(--teal) 130%);
+    color:#fff;border-radius:22px;padding:22px 22px 26px;margin-bottom:18px;
+    box-shadow:0 10px 30px rgba(40,52,75,.22);
+  }
+  .header .who{font-size:.95rem;font-weight:700;opacity:.95;margin-bottom:4px}
+  .header h1{color:#fff;font-size:1.5rem}
+  .header .sub{font-size:.92rem;font-weight:500;opacity:.95}
+  .header .brand{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;letter-spacing:.3px}
+
+  .card{background:var(--card);border-radius:18px;padding:18px 18px 16px;margin-bottom:14px;
+    box-shadow:0 4px 16px rgba(40,52,75,.06);border:1px solid var(--line)}
+  .card.accent-teal{border-left:6px solid var(--teal)}
+  .card.accent-amber{border-left:6px solid var(--amber)}
+  .card.accent-ink{border-left:6px solid var(--ink)}
+
+  .dialog{background:#f8fafc;border-radius:12px;padding:12px 14px;border:1px dashed #cdd5e2;font-size:.95rem;margin:8px 0}
+  .dialog .line{margin:3px 0}
+  .dialog .a{color:#1f6f9e;font-weight:700}
+  .dialog .b{color:#0c6357;font-weight:700}
+  .reading{background:#f8fafc;border-radius:12px;padding:12px 14px;border:1px dashed #cdd5e2;font-size:.95rem;margin:8px 0;line-height:1.7}
+
+  .note{background:#fdf6e9;border-left:4px solid var(--amber);padding:10px 12px;border-radius:8px;font-size:.92rem;margin:10px 0}
+  .check{background:#eafaf2;border-left:4px solid var(--good);padding:10px 12px;border-radius:8px;font-size:.92rem;margin:10px 0}
+
+  .field{margin-top:10px}
+  .field label{display:block;font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .field input{width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;font-size:1.05rem;font-family:inherit;background:#fafbfd}
+  .field input:focus{outline:none;border-color:var(--teal);background:#fff}
+
+  .btnrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{flex:1;min-width:140px;padding:13px 18px;border:none;border-radius:14px;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit;transition:transform .08s ease, box-shadow .08s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(31,158,143,.32)}
+  .btn.primary:disabled{background:#b8c2cf;box-shadow:none;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn.kakao{background:var(--kakao);color:var(--kakao-text);font-size:1.05rem;padding:16px;box-shadow:0 6px 16px rgba(254,229,0,.45)}
+
+  .progress{position:sticky;top:0;background:rgba(243,245,248,.92);backdrop-filter:blur(6px);padding:10px 0;z-index:10;margin-bottom:8px}
+  .progress .bar{height:8px;background:#e4e8ef;border-radius:4px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .3s ease}
+  .progress .label{font-size:.85rem;color:var(--muted);margin-bottom:4px;font-weight:700}
+
+  .qcard{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(40,52,75,.05);border:1px solid var(--line)}
+  .qcard .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qcard .qnum{font-size:1.05rem;font-weight:900;color:var(--ink);margin-bottom:6px}
+  .qcard .qbody{font-size:.95rem;margin-bottom:10px}
+  .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .choice{background:#fafbfd;border:2px solid #eceff3;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:.95rem;transition:all .12s ease;display:flex;align-items:flex-start;gap:8px}
+  .choice .num{font-weight:800;color:var(--teal);min-width:18px}
+  .choice:hover{border-color:var(--teal-soft);background:#f3fbf9}
+  .choice.selected{border-color:var(--teal);background:var(--teal-soft);color:#0c5247}
+  .choice.locked{cursor:default;opacity:.9}
+  .qcard input.short{width:100%;padding:11px 12px;border:2px solid #eceff3;border-radius:10px;font-size:.97rem;font-family:inherit;background:#fafbfd}
+  .qcard input.short:focus{outline:none;border-color:var(--teal);background:#fff}
+  .submitrow{display:flex;gap:8px;margin-top:10px;align-items:center}
+  .submitrow .mini{background:var(--teal);color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;font-family:inherit}
+  .submitrow .mini.disabled{background:#cfd4dc;cursor:not-allowed}
+  .feedback{margin-top:8px;font-size:.92rem;font-weight:700;padding:6px 10px;border-radius:8px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#e6f9f0;color:#0a7a4e}
+  .feedback.ng{background:#fdeaea;color:#a83232}
+  .explanation{margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--amber-soft);font-size:.92rem;color:#5b4500;display:none;border-left:4px solid var(--amber);line-height:1.7}
+  .explanation.show{display:block}
+  .explanation strong{color:#0c6357}
+
+  .scorebox{background:linear-gradient(135deg,var(--ink) 0%,var(--teal) 130%);color:#fff;border-radius:20px;padding:22px;text-align:center;margin-bottom:14px;box-shadow:0 8px 24px rgba(40,52,75,.25)}
+  .scorebox .big{font-size:2.6rem;font-weight:900;line-height:1.1}
+  .scorebox .sub{font-size:.95rem;opacity:.95}
+  .summary{background:#fff;border-radius:14px;padding:14px;margin-bottom:14px;border:1px solid var(--line)}
+  .summary .row{display:flex;justify-content:space-between;padding:5px 0;font-size:.95rem;border-bottom:1px dashed #eee}
+  .summary .row:last-child{border-bottom:none}
+  .summary .row b{color:var(--ink)}
+  .preview{background:#fafbfd;border-radius:12px;padding:14px;font-family:'Noto Sans KR',monospace;font-size:.85rem;white-space:pre-wrap;max-height:300px;overflow-y:auto;border:1px solid var(--line);line-height:1.55}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;font-size:.92rem;opacity:0;transition:all .25s ease;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .kbd{display:inline-block;background:#fff;border:1px solid #ccc;border-bottom-width:2px;border-radius:5px;padding:1px 7px;font-size:.8rem;font-family:monospace;font-weight:700;color:var(--ink)}
+  code.eng{background:#eef2f7;padding:2px 6px;border-radius:5px;font-family:'Courier New',monospace;font-size:.95em;color:var(--ink);font-weight:700}
+  .green{color:var(--good);font-weight:700}
+  .red{color:var(--bad);font-weight:700}
+  .foot{text-align:center;font-size:.8rem;color:var(--muted);margin-top:20px}
+</style>
+</head>
+<body>
+
+<!-- ========== START SCREEN ========== -->
+<section id="screen-start" class="screen active">
+  <div class="header">
+    <div class="who">📘 이준현 학생 · 4단원 오답 클리닉</div>
+    <h1>My Delicious Summer Trip · 변형문제</h1>
+    <div class="sub">중1 영어 · Lesson 4 내신대비 (오답 8유형 · 총 16문항)</div>
+    <span class="brand">제공 · 영핏 지나티처</span>
+  </div>
+
+  <div class="card accent-teal">
+    <h2>🎯 오늘의 오답 클리닉</h2>
+    <p>이번엔 <b>4단원(My Delicious Summer Trip)</b> 시험에서 틀렸던 <b>8가지 유형</b>을, 똑같은 개념의 <b>유사문제 2개씩</b>으로 다시 풀어볼 거예요.</p>
+    <p>한 문제씩 풀면 바로 체크돼요. <b>친절한 해설은 문제를 모두 푼 뒤 한 번에 공개</b>됩니다 😊</p>
+  </div>
+
+  <div class="card accent-amber">
+    <h3>✍️ 시작하기 전에 — 이름을 적어주세요</h3>
+    <p style="font-size:.92rem;color:var(--muted);margin-bottom:4px">결과를 카톡으로 보낼 때 이름이 들어가요. 꼭 입력해 주세요!</p>
+    <div class="field">
+      <label for="studentName">학생 이름</label>
+      <input id="studentName" type="text" placeholder="예) 이준현" autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="note">
+    ⌨️ <b>객관식</b>은 <span class="kbd">1</span>~<span class="kbd">5</span> 키로 선택하면 바로 채점되고 다음 문제로 넘어가요!
+  </div>
+
+  <button class="btn primary" id="startBtn" disabled>이름을 입력하면 시작돼요</button>
+</section>
+
+<!-- ========== QUIZ SCREEN ========== -->
+<section id="screen-quiz" class="screen">
+  <div class="progress">
+    <div class="label" id="progressLabel">진행 0 / 0</div>
+    <div class="bar"><div class="fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="quizList"></div>
+
+  <div class="note" id="quizEndNote" style="display:none">
+    🎉 모든 문제를 풀었어요! 해설을 확인하고, 잠시 후 결과 화면으로 이동해요.
+  </div>
+</section>
+
+<!-- ========== RESULT SCREEN ========== -->
+<section id="screen-result" class="screen">
+  <div class="scorebox">
+    <div class="sub" id="resultName">학생 점수</div>
+    <div class="big" id="finalScore">0 / 0</div>
+    <div class="sub" id="finalRate">정답률 0%</div>
+  </div>
+
+  <div class="summary">
+    <div class="row"><span>총 문제 수</span><b id="finalTotal">0문제</b></div>
+    <div class="row"><span>맞힌 문제</span><b id="finalCorrect">0개</b></div>
+    <div class="row"><span>틀린 문제</span><b id="finalWrong">0개</b></div>
+    <div class="row"><span>풀이 시간</span><b id="finalTime">0분</b></div>
+  </div>
+
+  <div class="card accent-teal">
+    <h2>💬 지나티처에게 보낼 카톡 메시지</h2>
+    <p style="font-size:.9rem;color:var(--muted)">아래 버튼을 누르면 메시지가 복사돼요. 카톡 열어서 붙여넣기!</p>
+    <button class="btn kakao" id="copyBtn">💬 카카오톡 메시지 복사하기</button>
+    <div style="margin-top:14px">
+      <div style="font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px">미리보기</div>
+      <div class="preview" id="kakaoPreview"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 풀이 다시 보기</h3>
+    <p style="font-size:.9rem">아래 버튼으로 모든 문제의 해설을 다시 볼 수 있어요.</p>
+    <button class="btn ghost" onclick="show('screen-quiz');window.scrollTo(0,0)">문제 화면으로 돌아가기</button>
+  </div>
+
+  <div class="foot">영핏 지나티처 · 이준현 4단원 오답 클리닉 (My Delicious Summer Trip)</div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ============== DATA ==============
+const TEACHER = "지나티처";
+let STUDENT = "학생";
+
+const QUESTIONS = [
+  // ============================================================
+  // 원본 3 · 동명사 vs 현재분사 구별
+  // ============================================================
+  {
+    id:1, type:"객관식", origin:"원본 3번", topic:"동명사 vs 현재분사",
+    body:`다음 중 밑줄 친 부분의 <b>성격(쓰임)</b>이 나머지 넷과 <b>다른</b> 하나는?`,
+    choices:[
+      "My hobby is <u>collecting</u> stamps.",
+      "<u>Reading</u> comic books is fun.",
+      "Look at the <u>singing</u> birds.",
+      "She is good at <u>swimming</u>.",
+      "I finished <u>cleaning</u> my room."
+    ],
+    answer:3,
+    explanation:"③의 <code class='eng'>singing</code>은 뒤의 명사(birds)를 꾸며 주는 <b>현재분사</b>(노래하는 새들)예요. 나머지는 모두 <b>동명사</b>랍니다: ① 보어(취미는 우표 모으기), ② 주어(만화책 읽기는 재미있다), ④ 전치사 at의 목적어, ⑤ finished의 목적어. ✅ <b>동명사</b>는 '~하는 것/~하기'처럼 명사 역할(주어·보어·목적어), <b>현재분사</b>는 '~하는/~하고 있는'처럼 형용사 역할(명사 수식·진행형)을 해요. 그래서 정답은 ③!"
+  },
+  {
+    id:2, type:"객관식", origin:"원본 3번", topic:"동명사 vs 현재분사",
+    body:`다음 중 밑줄 친 부분의 <b>성격(쓰임)</b>이 나머지 넷과 <b>다른</b> 하나는?`,
+    choices:[
+      "The baby is <u>sleeping</u> now.",
+      "Who is that <u>dancing</u> girl?",
+      "My job is <u>teaching</u> English.",
+      "The <u>crying</u> child is my brother.",
+      "They were <u>playing</u> soccer."
+    ],
+    answer:3,
+    explanation:"③의 <code class='eng'>teaching</code>은 be동사 뒤에서 '~하는 것'이라는 <b>보어로 쓰인 동명사</b>예요(내 직업은 영어를 가르치는 것이다). 나머지는 모두 <b>현재분사</b>랍니다: ① 진행형(자고 있는 중), ② 명사 수식(춤추는 소녀), ④ 명사 수식(우는 아이), ⑤ 진행형(축구를 하고 있었다). 💡 같은 be동사 + -ing라도, <b>'무엇을 하는 중'이면 진행형(현재분사)</b>, <b>'~하는 것'으로 주어와 같은 내용이면 동명사 보어</b>예요. 정답은 ③!"
+  },
+  // ============================================================
+  // 원본 4 · 회화 표현 우리말 해석
+  // ============================================================
+  {
+    id:3, type:"객관식", origin:"원본 4번", topic:"회화 표현 해석",
+    body:`다음 중 영어 표현과 우리말 해석이 <b>알맞은</b> 것은?`,
+    choices:[
+      "That sounds great. : 그거 별로야.",
+      "I'd love to. : 나는 그러고 싶지 않아.",
+      "Help yourself. : 마음껏 드세요.",
+      "Never mind. : 정말 신경 쓰여.",
+      "It's up to you. : 그건 내 잘못이야."
+    ],
+    answer:3,
+    explanation:"③ <code class='eng'>Help yourself.</code>는 음식을 권할 때 '마음껏 드세요(직접 덜어 드세요)'라는 뜻이에요. ✅ 정답! 나머지는 해석이 반대로 되어 있어요: ① That sounds great.(그거 좋다!), ② I'd love to.(정말 그러고 싶어), ④ Never mind.(신경 쓰지 마/괜찮아), ⑤ It's up to you.(너에게 달렸어/네가 정해). 표현은 통째로 외워 두면 회화 문제에서 헷갈리지 않아요 😊"
+  },
+  {
+    id:4, type:"객관식", origin:"원본 4번", topic:"회화 표현 해석",
+    body:`다음 중 영어 표현과 우리말 해석이 <b>알맞은</b> 것은?`,
+    choices:[
+      "Why don't you try it? : 그거 한번 먹어볼래(해볼래)?",
+      "Can I take your order? : 주문을 취소해도 될까요?",
+      "I'm full. : 나는 배고파.",
+      "Help yourself. : 좀 도와주세요.",
+      "That's too bad. : 정말 잘됐다."
+    ],
+    answer:1,
+    explanation:"① <code class='eng'>Why don't you ~?</code>는 '~하는 게 어때?'라고 <b>제안·권유</b>하는 표현이라, Why don't you try it?은 '그거 한번 해볼래/먹어볼래?'예요. ✅ 정답! 나머지: ② Can I take your order?(주문 받아도 될까요?), ③ I'm full.(나 배불러), ④ Help yourself.(마음껏 드세요), ⑤ That's too bad.(정말 안됐다/유감이야). 식당·음식 대화에서 자주 나오는 표현들이에요!"
+  },
+  // ============================================================
+  // 원본 5 · 본문 내용 T/F 일치 (알맞게 짝지어지지 않은 것)
+  // ============================================================
+  {
+    id:5, type:"객관식", origin:"원본 5번", topic:"내용 일치 T/F",
+    body:`다음 글의 내용과 일치하면 <b>T</b>, 일치하지 않으면 <b>F</b>로 할 때, 알맞게 짝지어지지 <b>않은</b> 것은?
+      <div class="reading">We went to Damyang and visited Jungnogwon, a famous bamboo garden. We enjoyed walking in the garden. After we looked around, we ate two local dishes, daetongbap and tteokgalbi. Daetongbap is rice in a bamboo bowl. I loved its unique bamboo smell. Tteokgalbi, a Korean beef dish, was soft and sweet.</div>`,
+    choices:[
+      "Jungnogwon is a famous bamboo garden. — T",
+      "They ate daetongbap and tteokgalbi in Damyang. — T",
+      "Daetongbap is rice served in a bamboo bowl. — T",
+      "Tteokgalbi is a Korean beef dish. — T",
+      "The writer didn't like the bamboo smell. — T"
+    ],
+    answer:5,
+    explanation:"⑤가 잘못 짝지어졌어요. 글에서 글쓴이는 대통밥의 독특한 대나무 향을 <b>정말 좋아했다(I loved its unique bamboo smell)</b>고 했어요. 그러니 '향을 좋아하지 않았다'는 문장은 <b>거짓(F)</b>인데 <b>T</b>로 표시했으니 틀린 짝이에요. ✅ 정답 ⑤! ①②③④는 모두 글 내용과 맞게(T) 짝지어졌어요. 💡 T/F 문제는 '문장 내용'과 '글'을 먼저 비교해 참·거짓을 정한 뒤, 옆의 T/F 표시가 그것과 같은지 확인하면 돼요."
+  },
+  {
+    id:6, type:"객관식", origin:"원본 5번", topic:"내용 일치 T/F",
+    body:`다음 글의 내용과 일치하면 <b>T</b>, 일치하지 않으면 <b>F</b>로 할 때, 알맞게 짝지어지지 <b>않은</b> 것은?
+      <div class="reading">Jeju-do is a beautiful island in Korea. We went there on a very hot day, and we became tired. However, we got our energy back thanks to dombegogi. First, it was pork on a cutting board, not on a plate. Second, the meat was so soft! I had it with a special fish sauce. Dombe means a cutting board in Jeju's language.</div>`,
+    choices:[
+      "Jeju-do is a beautiful island in Korea. — T",
+      "Dombegogi was pork, not beef. — T",
+      "The meat of dombegogi was very soft. — T",
+      "\"Dombe\" means a plate in Jeju's language. — F",
+      "The writer felt tired even after eating dombegogi. — T"
+    ],
+    answer:5,
+    explanation:"⑤가 잘못 짝지어졌어요. 글에서는 더워서 지쳤지만 동베고기 덕분에 <b>다시 기운을 차렸다(we got our energy back)</b>고 했어요. 그러니 '먹은 뒤에도 여전히 지쳐 있었다'는 <b>거짓(F)</b>인데 <b>T</b>로 표시했으니 틀린 짝! ✅ 정답 ⑤. 참고로 ④는 'dombe가 접시를 뜻한다'가 거짓이고 표시도 F라서 <b>올바른 짝</b>이에요(실제로는 도마=cutting board). ①②③도 모두 맞아요."
+  },
+  // ============================================================
+  // 원본 8 · -ing 쓰임이 같은 것끼리 묶기
+  // ============================================================
+  {
+    id:7, type:"객관식", origin:"원본 8번", topic:"-ing 쓰임 묶기",
+    body:`다음 ⓐ~ⓔ 중 밑줄 친 부분이 <b>동명사</b>인 것끼리 바르게 묶은 것은?
+      <div class="reading">ⓐ <u>Eating</u> vegetables is healthy.<br>
+      ⓑ He is <u>making</u> tteokgalbi now.<br>
+      ⓒ Her job is <u>baking</u> bread.<br>
+      ⓓ Look at the <u>smiling</u> baby.<br>
+      ⓔ I'm interested in <u>learning</u> Korean.</div>`,
+    choices:[
+      "ⓐ, ⓑ",
+      "ⓐ, ⓒ, ⓔ",
+      "ⓑ, ⓓ",
+      "ⓒ, ⓓ, ⓔ",
+      "ⓐ, ⓑ, ⓒ"
+    ],
+    answer:2,
+    explanation:"<b>동명사</b>(명사 역할)는 ⓐ, ⓒ, ⓔ예요. ✅ 정답 ②! ⓐ 주어(채소를 먹는 것은 건강에 좋다), ⓒ 보어(그녀의 직업은 빵 굽는 것), ⓔ 전치사 in의 목적어(한국어 배우는 것에 관심). 나머지 ⓑ는 진행형, ⓓ는 명사 수식이라 둘 다 <b>현재분사</b>예요. 💡 동명사는 '~하는 것/~하기'로 자연스럽게 해석되고, 문장에서 명사 자리(주어·보어·목적어)에 들어가요."
+  },
+  {
+    id:8, type:"객관식", origin:"원본 8번", topic:"-ing 쓰임 묶기",
+    body:`다음 ⓐ~ⓔ 중 밑줄 친 부분이 <b>현재분사</b>인 것끼리 바르게 묶은 것은?
+      <div class="reading">ⓐ The <u>sleeping</u> cat is cute.<br>
+      ⓑ My hobby is <u>taking</u> pictures.<br>
+      ⓒ They are <u>walking</u> in the bamboo garden.<br>
+      ⓓ <u>Reading</u> books is important.<br>
+      ⓔ Who is that <u>running</u> boy?</div>`,
+    choices:[
+      "ⓐ, ⓑ",
+      "ⓑ, ⓓ",
+      "ⓐ, ⓒ, ⓔ",
+      "ⓒ, ⓓ",
+      "ⓐ, ⓓ, ⓔ"
+    ],
+    answer:3,
+    explanation:"<b>현재분사</b>(형용사 역할·진행형)는 ⓐ, ⓒ, ⓔ예요. ✅ 정답 ③! ⓐ 명사 수식(자고 있는 고양이), ⓒ 진행형(걷고 있는 중), ⓔ 명사 수식(달리는 소년). 나머지 ⓑ는 보어(취미는 사진 찍는 것), ⓓ는 주어(책 읽는 것은 중요하다)라서 둘 다 <b>동명사</b>예요. 💡 명사를 꾸미거나 'be + -ing(~하는 중)'이면 현재분사랍니다."
+  },
+  // ============================================================
+  // 원본 11 · 본문과 홍보문 비교 (내용과 다른 부분)
+  // ============================================================
+  {
+    id:9, type:"객관식", origin:"원본 11번", topic:"본문·홍보문 비교",
+    body:`다음은 윗글을 바탕으로 만든 통영 홍보문이다. 본문 내용과 <b>일치하지 않는</b> 문장은?
+      <div class="reading"><b>[본문]</b> We ate chungmugimbap. It wasn't like other types of gimbap. There was only rice inside the seaweed. Kimchi and spicy squid were on the side. Chungmu is an old name for Tongyeong. Long ago, fishermen in this town started to eat it because it did not go bad quickly.</div>`,
+    choices:[
+      "Come to Tongyeong and take a cable car up the mountain!",
+      "Enjoy the beautiful blue ocean and green islands.",
+      "Try chungmugimbap — it is full of meat and cheese inside!",
+      "Chungmu is an old name for Tongyeong.",
+      "Long ago, fishermen ate it because it didn't go bad quickly."
+    ],
+    answer:3,
+    explanation:"③이 본문과 달라요. 본문에서 충무김밥은 <b>김 안에 밥만 들어 있고(only rice inside the seaweed)</b>, 김치와 매콤한 오징어는 따로 곁들여 나온다고 했어요. '고기와 치즈가 가득하다'는 건 사실이 아니에요! ✅ 정답 ③. ④⑤는 본문에 그대로 나오고, ①②도 본문의 케이블카·바다·섬 내용과 일치해요. 💡 이런 문제는 홍보문의 각 문장을 본문과 하나씩 대조하며 '사실과 다른 정보'를 찾으면 돼요."
+  },
+  {
+    id:10, type:"객관식", origin:"원본 11번", topic:"본문·홍보문 비교",
+    body:`다음은 윗글을 바탕으로 만든 제주 홍보문이다. 본문 내용과 <b>일치하지 않는</b> 문장은?
+      <div class="reading"><b>[본문]</b> We got our energy back thanks to dombegogi. First, it was pork on a cutting board, not on a plate. Second, the meat was so soft! I had it with a special fish sauce. Dombe means a cutting board in Jeju's language.</div>`,
+    choices:[
+      "Dombegogi is a pork dish you can enjoy in Jeju-do.",
+      "It is served on a cutting board, not on a plate.",
+      "The meat is very soft and tasty.",
+      "\"Dombe\" means a plate in Jeju's language.",
+      "You can enjoy it with a special fish sauce."
+    ],
+    answer:4,
+    explanation:"④가 본문과 달라요. 본문에서 <b>dombe는 제주 말로 '도마(a cutting board)'</b>를 뜻한다고 했어요. '접시(plate)'가 아니에요! ✅ 정답 ④. ①은 돼지고기 요리(pork), ②는 접시가 아닌 도마 위, ③은 부드러운 고기, ⑤는 특별한 생선 소스 — 모두 본문과 일치해요. 💡 'plate(접시) vs cutting board(도마)'처럼 비슷해 보이는 단어를 바꿔 끼워 함정을 만드는 경우가 많으니 주의!"
+  },
+  // ============================================================
+  // 원본 13 · 대화 어법 (동사 형태)
+  // ============================================================
+  {
+    id:11, type:"객관식", origin:"원본 13번", topic:"대화 어법",
+    body:`다음 중 짝지어진 대화가 어법상 <b>옳은</b> 것은?`,
+    choices:[
+      "A: What did you do? B: I goes to the museum.",
+      "A: Would you like to a drink?",
+      "A: How was your trip? B: It was great. I ate famous local foods.",
+      "A: Did you ate lunch? B: Yes, I did.",
+      "A: What are you making? B: I making cookies."
+    ],
+    answer:3,
+    explanation:"③이 어법상 옳아요. ✅ 정답! 과거의 일이라 <code class='eng'>was</code>, <code class='eng'>ate</code>로 잘 썼어요. 나머지 오류: ① I <s>goes</s> → <code class='eng'>went</code>(과거이고 주어가 I), ② Would you like <s>to</s> a drink → <code class='eng'>Would you like a drink?</code>(명사 앞에는 to를 빼요), ④ Did you <s>ate</s> → <code class='eng'>Did you eat?</code>(Did 뒤에는 동사원형), ⑤ I <s>making</s> → <code class='eng'>I'm making</code>(진행형에는 be동사 필요)."
+  },
+  {
+    id:12, type:"객관식", origin:"원본 13번", topic:"대화 어법",
+    body:`다음 중 짝지어진 대화가 어법상 <b>옳은</b> 것은?`,
+    choices:[
+      "A: Would you like a drink? B: Yes, please.",
+      "A: What did you eat? B: I eat bibimbap.",
+      "A: Are you ready to ordering?",
+      "A: How was the food? B: It were delicious.",
+      "A: What did you do yesterday? B: I go shopping."
+    ],
+    answer:1,
+    explanation:"①이 어법상 옳아요. ✅ 정답! <code class='eng'>Would you like + 명사</code>로 자연스럽게 권하는 표현이에요. 나머지 오류: ② I <s>eat</s> → <code class='eng'>ate</code>(질문이 did로 과거), ③ ready to <s>ordering</s> → <code class='eng'>ready to order</code>(to 뒤에는 동사원형), ④ It <s>were</s> → <code class='eng'>It was</code>(주어 It은 단수), ⑤ I <s>go</s> → <code class='eng'>went</code>(yesterday라서 과거). 💡 'Did/to 뒤에는 동사원형', '과거 시제 동사 형태'를 늘 확인하세요!"
+  },
+  // ============================================================
+  // 원본 18 · 권유·제안 표현 바꿔쓰기
+  // ============================================================
+  {
+    id:13, type:"객관식", origin:"원본 18번", topic:"표현 바꿔쓰기",
+    body:`다음 대화의 밑줄 친 <b>Would you like some?</b>와 바꾸어 쓸 수 있는 것은?
+      <div class="dialog">
+        <div class="line"><span class="a">A:</span> I made some cookies. <u>Would you like some?</u></div>
+        <div class="line"><span class="b">B:</span> Sure, thank you!</div>
+      </div>`,
+    choices:[
+      "Do you want some?",
+      "Did you make some?",
+      "Can you cook well?",
+      "Where did you buy them?",
+      "How many did you eat?"
+    ],
+    answer:1,
+    explanation:"<code class='eng'>Would you like some?</code>는 무언가를 <b>권하는(좀 줄까/먹을래?)</b> 표현이에요. 같은 의미는 ① <code class='eng'>Do you want some?</code>! ✅ 정답 ①. B가 'Sure, thank you!(응, 고마워!)'라고 받는 흐름과도 잘 맞아요. 나머지는 '만들었니?/요리 잘하니?/어디서 샀니?/몇 개 먹었니?'처럼 권유가 아니라 단순 질문이라 바꿔 쓸 수 없어요."
+  },
+  {
+    id:14, type:"객관식", origin:"원본 18번", topic:"표현 바꿔쓰기",
+    body:`다음 대화의 밑줄 친 <b>How about going to the beach?</b>와 바꾸어 쓸 수 있는 것은?
+      <div class="dialog">
+        <div class="line"><span class="a">A:</span> It's so hot today. <u>How about going to the beach?</u></div>
+        <div class="line"><span class="b">B:</span> Great idea!</div>
+      </div>`,
+    choices:[
+      "Why don't we go to the beach?",
+      "Did you go to the beach?",
+      "Have you ever been to the beach?",
+      "Do you like swimming a lot?",
+      "When did you go to the beach?"
+    ],
+    answer:1,
+    explanation:"<code class='eng'>How about + -ing?</code>는 '~하는 게 어때?'라고 <b>제안</b>하는 표현이에요. 같은 뜻은 ① <code class='eng'>Why don't we ~?</code>(우리 ~하는 게 어때?)! ✅ 정답 ①. B의 'Great idea!(좋은 생각이야!)'와도 자연스럽게 이어지죠. 나머지는 과거를 묻거나 경험·취향을 묻는 질문이라 제안 표현과 바꿔 쓸 수 없어요. 💡 제안 표현: How about ~? = Why don't we ~? = Let's ~ = Shall we ~?"
+  },
+  // ============================================================
+  // 원본 24 · 글을 읽고 추론할 수 없는 것
+  // ============================================================
+  {
+    id:15, type:"객관식", origin:"원본 24번", topic:"추론 불가",
+    body:`다음 글을 읽고 추론할 수 <b>없는</b> 것은?
+      <div class="reading">I went to Jeonju Hanok Village today. I borrowed hanbok from a shop and wore it. I took many pictures in front of beautiful Korean houses. I also ate bibimbap. It was very delicious.</div>`,
+    choices:[
+      "글쓴이는 오늘 전주 한옥마을에 갔다.",
+      "전주에는 한복을 빌려주는 가게가 있다.",
+      "전주 한옥마을에는 한국식 집들이 있다.",
+      "글쓴이는 비빔밥을 맛있게 먹었다.",
+      "글쓴이는 한복을 사서 집으로 가져갔다."
+    ],
+    answer:5,
+    explanation:"⑤는 추론할 수 없어요. 글쓴이는 한복을 가게에서 <b>빌려서(borrowed)</b> 입었다고 했지, '사서(bought) 집에 가져갔다'는 내용은 전혀 없어요. ✅ 정답 ⑤! ① 'today'로 오늘 간 것, ② 'borrowed hanbok from a shop'으로 빌려주는 가게, ③ 'beautiful Korean houses'로 한국식 집, ④ 'ate bibimbap, very delicious'로 맛있게 먹은 것 — 모두 글에서 확인돼요. 💡 'borrow(빌리다)'와 'buy(사다)'를 바꿔 함정을 만든 문제예요!"
+  },
+  {
+    id:16, type:"객관식", origin:"원본 24번", topic:"추론 불가",
+    body:`다음 글을 읽고 추론할 수 <b>없는</b> 것은?
+      <div class="reading">We visited Jungnogwon, a famous bamboo garden in Damyang. We enjoyed walking around. We ate daetongbap and tteokgalbi. Daetongbap is rice in a bamboo bowl. Tteokgalbi, a Korean beef dish, was soft and sweet.</div>`,
+    choices:[
+      "죽녹원은 담양에 있는 대나무 정원이다.",
+      "글쓴이는 정원을 걸으며 구경했다.",
+      "대통밥은 대나무 그릇에 담겨 나온다.",
+      "떡갈비는 소고기로 만든 음식이다.",
+      "글쓴이는 떡갈비보다 대통밥을 더 좋아했다."
+    ],
+    answer:5,
+    explanation:"⑤는 추론할 수 없어요. 글에 두 음식을 다 먹었다는 내용은 있지만, <b>어느 것을 더 좋아했는지는 나와 있지 않아요</b>. ✅ 정답 ⑤! ① 'a famous bamboo garden in Damyang', ② 'enjoyed walking around', ③ 'rice in a bamboo bowl', ④ 'a Korean beef dish' — 모두 글에서 확인할 수 있어요. 💡 추론 문제는 '글에 직접 있거나, 글 내용으로 당연히 알 수 있는 것'만 골라야 해요. 글에 없는 비교·선호는 추론 불가!"
+  }
+];
+
+// ============== STATE ==============
+let state = { answers:{}, correct:{}, startTime:null, endTime:null };
+const TOTAL = QUESTIONS.length;
+
+// ============== NAV ==============
+function show(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ============== START (name required) ==============
+const nameInput = document.getElementById('studentName');
+const startBtn = document.getElementById('startBtn');
+function refreshStart(){
+  const ok = nameInput.value.trim().length > 0;
+  startBtn.disabled = !ok;
+  startBtn.textContent = ok ? '클리닉 시작하기 →' : '이름을 입력하면 시작돼요';
+}
+nameInput.addEventListener('input', refreshStart);
+nameInput.addEventListener('keydown', e => { if(e.key==='Enter' && nameInput.value.trim()) startQuiz(); });
+
+function startQuiz(){
+  const name = nameInput.value.trim();
+  if(!name){ showToast('이름을 먼저 입력해 주세요 ✍️'); nameInput.focus(); return; }
+  STUDENT = name;
+  state.startTime = Date.now();
+  shuffleChoices();
+  renderQuiz();
+  show('screen-quiz');
+}
+
+// ===== 회차마다 보기 순서를 섞어 정답 위치가 매번 달라지게 함 =====
+function shuffleChoices(){
+  QUESTIONS.forEach(q => {
+    if(q.type !== '객관식' || q.noshuffle) return;
+    const correctText = q.choices[q.answer - 1];
+    for(let i = q.choices.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [q.choices[i], q.choices[j]] = [q.choices[j], q.choices[i]];
+    }
+    q.answer = q.choices.indexOf(correctText) + 1;
+  });
+}
+
+// ============== QUIZ RENDERING ==============
+function renderQuiz(){
+  const list = document.getElementById('quizList');
+  list.innerHTML = '';
+  document.getElementById('progressLabel').textContent = `진행 0 / ${TOTAL}`;
+  QUESTIONS.forEach((q) => {
+    const card = document.createElement('div');
+    card.className = 'qcard';
+    card.id = 'q' + q.id;
+    let meta = `<div class="qmeta">
+      <span class="pill ${q.type==='객관식'?'teal':'amber'}">${q.type}</span>
+      <span class="pill unit">4과</span>
+      <span class="pill ink">${q.origin}</span>
+      <span class="pill amber">${q.topic}</span>
+    </div>`;
+    let inner = `${meta}<div class="qnum">문제 ${q.id} / ${TOTAL}</div><div class="qbody">${q.body}</div>`;
+    if(q.type === '객관식'){
+      inner += `<div class="choices">`;
+      q.choices.forEach((c,i) => {
+        inner += `<div class="choice" data-idx="${i+1}" onclick="answerChoice(${q.id}, ${i+1})">
+          <span class="num">${i+1}.</span><span>${c}</span></div>`;
+      });
+      inner += `</div>
+      <div class="feedback" id="fb${q.id}"></div>
+      <div class="explanation" id="ex${q.id}"></div>`;
+    } else {
+      inner += `<input class="short" placeholder="여기에 답을 적어요" />
+      <div class="submitrow"><button class="mini" onclick="submitText(${q.id})">제출</button></div>
+      <div class="feedback" id="fb${q.id}"></div>
+      <div class="explanation" id="ex${q.id}"></div>`;
+    }
+    card.innerHTML = inner;
+    list.appendChild(card);
+  });
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============== ANSWER HANDLING ==============
+function answerChoice(qid, idx){
+  if(state.answers[qid] !== undefined) return;
+  const card = document.getElementById('q'+qid);
+  card.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+  card.querySelector(`.choice[data-idx="${idx}"]`).classList.add('selected');
+  const q = QUESTIONS.find(x => x.id === qid);
+  const ok = (idx === q.answer);
+  state.answers[qid] = idx;
+  state.correct[qid] = ok;
+  card.querySelectorAll('.choice').forEach(c => c.classList.add('locked'));
+  const fb = card.querySelector('#fb'+qid);
+  fb.className = 'feedback show ' + (ok ? 'ok':'ng');
+  fb.textContent = ok ? '정답! 🎉 (해설은 다 푼 뒤 공개)' : '체크 완료 ✏️ (해설은 다 푼 뒤 공개)';
+  afterAnswer();
+  if(Object.keys(state.answers).length < QUESTIONS.length){
+    setTimeout(() => scrollToNext(qid), 250);
+  }
+}
+
+function scrollToNext(qid){
+  const ids = QUESTIONS.map(q => q.id);
+  const i = ids.indexOf(qid);
+  let target = null;
+  for(let j=i+1; j<ids.length; j++){ if(state.answers[ids[j]]===undefined){ target=ids[j]; break; } }
+  if(target===null){ for(let j=0; j<i; j++){ if(state.answers[ids[j]]===undefined){ target=ids[j]; break; } } }
+  if(target===null) return;
+  const el = document.getElementById('q'+target);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  const tq = QUESTIONS.find(x => x.id === target);
+  if(tq.type === '주관식'){
+    const inp = el.querySelector('input.short');
+    if(inp) setTimeout(() => inp.focus({preventScroll:true}), 400);
+  }
+}
+
+function normalize(s){
+  return s.trim().toLowerCase().replace(/\s+/g,' ').replace(/[.,!?]/g,'').replace(/[’‘`]/g,"'");
+}
+
+function submitText(qid){
+  if(state.answers[qid] !== undefined) return;
+  const card = document.getElementById('q'+qid);
+  const input = card.querySelector('input.short');
+  const ans = input.value.trim();
+  if(!ans){ showToast('답을 입력해 주세요'); return; }
+  const q = QUESTIONS.find(x => x.id === qid);
+  const norm = normalize(ans);
+  const ok = q.accept.some(a => normalize(a) === norm);
+  state.answers[qid] = ans;
+  state.correct[qid] = ok;
+  input.disabled = true;
+  card.querySelector('.mini').classList.add('disabled');
+  const fb = card.querySelector('#fb'+qid);
+  fb.className = 'feedback show ' + (ok ? 'ok':'ng');
+  fb.textContent = ok ? '정답! 🎉 (해설은 다 푼 뒤 공개)' : '제출 완료 ✏️ (해설은 다 푼 뒤 공개)';
+  afterAnswer();
+  if(Object.keys(state.answers).length < QUESTIONS.length){
+    setTimeout(() => scrollToNext(qid), 250);
+  }
+}
+
+function afterAnswer(){
+  const total = QUESTIONS.length;
+  const done = Object.keys(state.answers).length;
+  document.getElementById('progressLabel').textContent = `진행 ${done} / ${total}`;
+  document.getElementById('progressFill').style.width = (done/total*100) + '%';
+  if(done === total){
+    state.endTime = Date.now();
+    QUESTIONS.forEach(q => {
+      const ex = document.getElementById('ex'+q.id);
+      const correctAns = q.canonical || (q.choices ? q.choices[q.answer-1] : '');
+      ex.innerHTML = `<strong>✅ 정답: ${correctAns}</strong><br>${q.explanation}`;
+      ex.classList.add('show');
+    });
+    document.getElementById('quizEndNote').style.display = 'block';
+    setTimeout(showResult, 1600);
+  }
+}
+
+// ============== RESULT ==============
+function showResult(){
+  const total = QUESTIONS.length;
+  const correct = Object.values(state.correct).filter(v => v).length;
+  const wrong = total - correct;
+  const rate = Math.round(correct/total*100);
+  const minutes = Math.max(1, Math.round((state.endTime - state.startTime)/60000));
+  document.getElementById('resultName').textContent = `${STUDENT} 학생 점수`;
+  document.getElementById('finalScore').textContent = `${correct} / ${total}`;
+  document.getElementById('finalRate').textContent = `정답률 ${rate}%`;
+  document.getElementById('finalTotal').textContent = `${total}문제`;
+  document.getElementById('finalCorrect').textContent = `${correct}개`;
+  document.getElementById('finalWrong').textContent = `${wrong}개`;
+  document.getElementById('finalTime').textContent = `${minutes}분`;
+  document.getElementById('kakaoPreview').textContent = buildMessage(correct, total, wrong, rate, minutes);
+  show('screen-result');
+}
+
+function buildMessage(correct, total, wrong, rate, minutes){
+  let msg = `안녕하세요 ${TEACHER}님! 🌸\n\n`;
+  if(rate === 100) msg += `와! ${STUDENT} 학생, 변형문제를 전부 다 맞혔어요!! 정말 대단해요 🌟\n\n`;
+  else if(rate >= 80) msg += `${STUDENT} 학생 정말 잘했어요! 거의 다 맞혔네요 👍\n\n`;
+  else if(rate >= 60) msg += `${STUDENT} 학생 잘 풀었어요! 몇 개만 더 보면 완벽해요 💪\n\n`;
+  else if(rate >= 40) msg += `${STUDENT} 학생, 끝까지 푼 게 정말 멋져요! 오답 같이 보면 금방 늘어요 🌱\n\n`;
+  else msg += `어려운 부분 끝까지 푼 ${STUDENT} 학생, 박수! 같이 차근차근 봐요 🤗\n\n`;
+
+  msg += `📊 4단원 오답 클리닉 결과 (My Delicious Summer Trip 변형문제)\n`;
+  msg += `━━━━━━━━━━━━━━━\n`;
+  msg += `학생: ${STUDENT}\n`;
+  msg += `총 문제: ${total}개\n`;
+  msg += `정답: ${correct}개 / 오답: ${wrong}개\n`;
+  msg += `풀이 시간: ${minutes}분\n`;
+  msg += `정답률: ${rate}%\n`;
+  msg += `━━━━━━━━━━━━━━━\n\n`;
+
+  if(correct === total){
+    msg += `🎉🎉 모든 문제를 다 맞혔어요!! 🎉🎉\n${STUDENT} 학생 정말 자랑스러워요 ✨\n\n`;
+  } else {
+    msg += `📝 오답 정리\n\n`;
+    QUESTIONS.forEach(q => {
+      if(state.correct[q.id]) return;
+      const myAns = state.answers[q.id];
+      const correctAns = q.canonical || (q.choices ? q.choices[q.answer-1] : '');
+      const myAnsText = (q.type === '객관식') ? `${myAns}번 (${stripHtml(q.choices[myAns-1])})` : myAns;
+      msg += `❌ 문제 ${q.id} [${q.origin}]\n`;
+      msg += `유형: ${q.topic}\n`;
+      msg += `📝 ${STUDENT} 답: ${myAnsText}\n`;
+      msg += `✅ 정답: ${stripHtml(correctAns)}\n`;
+      msg += `💡 해설: ${stripHtml(q.explanation)}\n`;
+      msg += `👉 다음엔 꼭 맞힐 수 있어요!\n`;
+      msg += `━━━━━━━━━━━━━━━\n\n`;
+    });
+  }
+  msg += `오늘도 수고 많았어요~ 😊\n- 영핏 지나티처`;
+  return msg;
+}
+
+function stripHtml(s){
+  return s.replace(/<[^>]+>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');
+}
+
+// ============== COPY ==============
+function copyMessage(){
+  const text = document.getElementById('kakaoPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('메시지가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('메시지가 복사됐어요! 카톡에 붙여넣기 하세요 📋');
+  });
+}
+
+function showToast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ============== KEYBOARD ==============
+document.addEventListener('keydown', e => {
+  const quiz = document.getElementById('screen-quiz');
+  if(!quiz.classList.contains('active')) return;
+  const cards = Array.from(document.querySelectorAll('.qcard'));
+  const center = window.innerHeight/2;
+  let best=null, bestDist=Infinity;
+  cards.forEach(c => {
+    const q = QUESTIONS.find(x => x.id === parseInt(c.id.slice(1)));
+    if(state.answers[q.id] !== undefined) return;
+    const rect = c.getBoundingClientRect();
+    if(rect.bottom < 0 || rect.top > window.innerHeight) return;
+    const dist = Math.abs((rect.top+rect.bottom)/2 - center);
+    if(dist < bestDist){ bestDist=dist; best=q; }
+  });
+  if(!best) return;
+  if(best.type === '객관식'){
+    if(/^[1-5]$/.test(e.key)){
+      const n = parseInt(e.key);
+      if(n <= best.choices.length){ e.preventDefault(); answerChoice(best.id, n); }
+    }
+  } else {
+    if(e.key === 'Enter' && e.target.tagName === 'INPUT'){ e.preventDefault(); submitText(best.id); }
+  }
+});
+
+// ============== INIT ==============
+startBtn.addEventListener('click', startQuiz);
+document.getElementById('copyBtn').addEventListener('click', copyMessage);
+refreshStart();
+</script>
+</body>
+</html>
